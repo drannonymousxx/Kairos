@@ -20,3 +20,23 @@ model User {
   username  String?
   createdAt DateTime @default(now())
 }
+
+model Room {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  code      String   @unique
+  createdAt DateTime @default(now())
+  members   Membership[]
+}
+
+model Membership {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String
+  roomId    String   @db.ObjectId
+  codename  String
+  joinedAt  DateTime @default(now())
+
+  room      Room     @relation(fields: [roomId], references: [id])
+
+  @@unique([userId, roomId]) // one membership per user per room
+  @@unique([roomId, codename]) // codename must be unique within a room
+}

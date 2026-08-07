@@ -7,3 +7,7 @@ const socket = io("http://localhost:3400", {
 
 socket.on("connect", () => console.log("connected!", socket.id));
 socket.on("connect_error", (err) => console.log("rejected:", err.message));
+
+socket.emit("room:join", { roomcode: "test123", codename: "yash" }, (res) => {
+  console.log(res);
+});
