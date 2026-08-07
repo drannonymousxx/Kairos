@@ -1,9 +1,9 @@
-import {loadorcreateconfig, signnonce, savetoken, configExists} from '../cli/keys.ts'
+import {loadorcreateconfig, signnonce, savetoken, configExists} from './keys.js'
 import { ask } from './prompt.js';
 
 const SERVER = process.env.KAIROS_SERVER_URL || "http://localhost:3000"
 
-export async function login(){
+export async function register(){
     const isFirstRun = !configExists();
     const config = loadorcreateconfig();
 
@@ -50,4 +50,5 @@ export async function login(){
     console.log('logged in succesfully');
 }
 
-login();
+
+register();
