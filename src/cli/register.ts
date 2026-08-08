@@ -8,9 +8,9 @@ export async function register(){
     const config = loadorcreateconfig();
 
     let username;
-      if (isFirstRun) {
-    username = await ask('Choose a username: ');
-  }
+    if (isFirstRun) {
+      username = await ask('Choose a username: ');
+    }
 
     const registerRes = await fetch(`${SERVER}/auth/register`,{
         method:'POST',
@@ -44,11 +44,12 @@ export async function register(){
 
     if(error){
         console.log('login failed:',error);
-        return;
+        return false;
     }
-    savetoken(token);
-    console.log('logged in succesfully');
+    savetoken(token, username);
+    // console.log('logged in succesfully');
+    return true;
 }
 
 
-register();
+// register();

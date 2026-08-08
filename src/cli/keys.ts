@@ -4,7 +4,7 @@ import{homedir} from 'node:os';
 import {join} from 'node:path';
 
 const CONFIG_DIR = join(homedir(),'.kairos');
-const CONFIG_PATH = join(CONFIG_DIR,'config.json');
+const CONFIG_PATH = process.env.KAIROS_CONFIG_PATH ?? join(CONFIG_DIR, 'config.json');
 
 export function generatekeys(){
     const {privateKey, publicKey} = generateKeyPairSync('ed25519');
@@ -40,9 +40,10 @@ export function loadorcreateconfig(){
     return config;
 }
 
-export function savetoken(token) {
+export function savetoken(token,username) {
   const config = loadorcreateconfig();
   config.token = token;
+  config.username = username;
   writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2), { mode: 0o600 });
 }
 
