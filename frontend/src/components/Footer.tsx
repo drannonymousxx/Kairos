@@ -3,7 +3,7 @@ import React from 'react';
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-background text-primary font-code-sm text-code-sm w-full py-16 border-t border-outline-variant">
-      <div className="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div className="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
         <div className="md:col-span-2">
           <p className="font-display-lg text-[24px] tracking-tighter text-primary mb-6 uppercase">Kairos</p>
           <p className="text-on-surface-variant max-w-sm">

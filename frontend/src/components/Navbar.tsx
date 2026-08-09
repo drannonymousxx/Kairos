@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
           <a
             href={downloadUrl}
-            className="flex items-center justify-center gap-2 px-4 py-2 bg-primary text-background hover:bg-primary/90 transition-colors rounded-sm font-label-caps text-label-caps"
+            className="hidden md:flex items-center justify-center gap-2 px-4 py-2 bg-primary text-background hover:bg-primary/90 transition-colors rounded-sm font-label-caps text-label-caps"
           >
             Download
             <span className="material-symbols-outlined text-[16px]">terminal</span>
