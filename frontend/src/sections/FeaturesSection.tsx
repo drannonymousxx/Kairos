@@ -42,7 +42,7 @@ export const FeaturesSection: React.FC = () => {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1 border border-outline-variant bg-outline-variant reveal">
           {features.map((feature, index) => (
-            <div key={index} className="bg-surface p-8 hover:bg-surface-container-low transition-colors group">
+            <div key={index} className="bg-surface p-5 sm:p-6 md:p-8 hover:bg-surface-container-low transition-colors group">
               <div className="w-12 h-12 border border-outline-variant flex items-center justify-center mb-6 group-hover:border-primary transition-colors bg-surface-container-lowest">
                 <span className="material-symbols-outlined text-primary">{feature.icon}</span>
               </div>

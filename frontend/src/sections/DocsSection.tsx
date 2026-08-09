@@ -41,7 +41,7 @@ export const DocsSection: React.FC = () => {
             <a
               key={index}
               href={card.href}
-              className="block p-8 border border-outline-variant bg-surface hover:border-primary hover:bg-surface-container-low transition-all group"
+              className="block p-5 sm:p-6 md:p-8 border border-outline-variant bg-surface hover:border-primary hover:bg-surface-container-low transition-all group"
             >
               <span className="material-symbols-outlined text-on-surface-variant group-hover:text-primary mb-6 transition-colors block">
                 {card.icon}

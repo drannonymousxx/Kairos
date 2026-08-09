@@ -21,27 +21,27 @@ const contributors: Contributor[] = [
 
 export const ContributorsSection: React.FC = () => {
   return (
-    <section className="py-32 px-margin-mobile md:px-margin-desktop border-b border-outline-variant bg-surface-container-lowest" id="contributors">
+    <section className="py-16 md:py-32 px-margin-mobile md:px-margin-desktop border-b border-outline-variant bg-surface-container-lowest" id="contributors">
       <div className="max-w-max-width mx-auto w-full reveal text-center">
-        <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">
+        <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-3 md:mb-4">
           Contributors
         </h2>
-        <p className="text-on-surface-variant max-w-md mx-auto mb-16 text-sm md:text-base">
+        <p className="text-on-surface-variant max-w-md mx-auto mb-10 md:mb-16 text-sm md:text-base">
           Built in the open, together.
         </p>
 
-        <div className="flex flex-row justify-center items-center gap-12 md:gap-24">
+        <div className="flex flex-row flex-wrap justify-center items-center gap-4 sm:gap-12 md:gap-24">
           {contributors.map((contributor, index) => (
             <a
               key={index}
               href={contributor.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col items-center gap-6 cursor-pointer focus:outline-none"
+              className="group flex flex-col items-center gap-4 md:gap-6 cursor-pointer focus:outline-none"
             >
               {/* 3D Flip Card Container */}
-              <div className="relative w-40 h-40 md:w-48 md:h-48 perspective-1000">
-                <div className="relative w-full h-full rounded-2xl transition-transform duration-700 preserve-3d group-hover:rotate-y-180 group-focus:rotate-y-180 border border-white/20 group-hover:border-primary overflow-hidden shadow-2xl">
+              <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 perspective-1000">
+                <div className="relative w-full h-full rounded-2xl transition-transform duration-700 preserve-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 border border-white/20 group-hover:border-primary overflow-hidden shadow-2xl">
                   
                   {/* Front Side: Contributor Image Card */}
                   <div className="absolute inset-0 w-full h-full rounded-2xl backface-hidden bg-surface overflow-hidden">
@@ -54,9 +54,9 @@ export const ContributorsSection: React.FC = () => {
 
                   {/* Back Side: Solid Black Rounded Card with Centered White GitHub Logo */}
                   <div className="absolute inset-0 w-full h-full rounded-2xl bg-black flex items-center justify-center backface-hidden rotate-y-180 border border-white/20">
-                    <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-md">
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center shadow-md">
                       <svg
-                        className="w-10 h-10 text-black fill-current"
+                        className="w-8 h-8 sm:w-10 sm:h-10 text-black fill-current"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
                       >
@@ -73,7 +73,7 @@ export const ContributorsSection: React.FC = () => {
               </div>
 
               {/* Contributor Name */}
-              <span className="font-label-caps text-label-caps text-primary tracking-wider text-sm md:text-base font-semibold group-hover:text-primary transition-colors text-center">
+              <span className="font-label-caps text-label-caps text-primary tracking-wider text-xs sm:text-sm md:text-base font-semibold group-hover:text-primary transition-colors text-center">
                 {contributor.name}
               </span>
             </a>

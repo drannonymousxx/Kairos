@@ -10,7 +10,7 @@ export const ArchitectureSection: React.FC = () => {
           </h2>
           <p className="text-on-surface-variant mt-4">Zero central points of failure.</p>
         </div>
-        <div className="border border-outline-variant p-2 md:p-8 bg-surface-container-lowest glow-inner rounded-sm relative">
+        <div className="border border-outline-variant p-2 md:p-8 bg-surface-container-lowest glow-inner rounded-sm relative overflow-hidden">
           <div 
             className="absolute inset-0 opacity-50 z-0" 
             style={{
