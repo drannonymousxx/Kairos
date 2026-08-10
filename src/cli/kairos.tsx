@@ -7,8 +7,12 @@ import ora from 'ora';
 import { spinners } from 'ora';
 import { io } from 'socket.io-client';
 import {register} from './register.ts';
+
+import { useRef } from "react";
 import { loadorcreateconfig,configExists } from './keys.ts'
-import { prisma } from '../../lib/prisma';
+import { Socket } from "socket.io-client";
+
+
 
 const banner = figlet.textSync('KAIROS', { font: 'ANSI Shadow' });
 const coloredBanner = gradient(['#ff5353', '#da1f1f']).multiline(banner);
@@ -25,18 +29,79 @@ function App() {
   const [joinStep, setJoinStep] = useState<'code' | 'codename' | null>(null);
   const [pendingRoomCode, setPendingRoomCode] = useState('');
   const [inroom,setinroom] = useState(false);
+  const socketRef = useRef<Socket | null>(null);
+  // const socketRef = useRef<any>(null);
   
 
   useEffect(()=>{
     if(!configExists){
       register();
     }
-  },[])
+  },[]);
 
-  const data = loadorcreateconfig();
-  const socket = io(SERVER2, { auth: { token: data.token } });
+
+  useEffect(() => {
+      const data = loadorcreateconfig();
+
+      const socket = io(SERVER2, {
+          auth: {
+              token: data.token,
+          },
+      });
+
+      socketRef.current = socket;
+
+      socket.on("message:new", (msg) => {
+          setMessages(prev => [
+              ...prev,
+              `${msg.codename}: ${msg.text}`,
+          ]);
+      });
+
+      socket.on("room:presence", (msg) => {
+          setMessages(prev => [
+              ...prev,
+              `> ${msg.codename} ${msg.event}`,
+          ]);
+      });
+
+      return () => {
+          socket.disconnect();
+      };
+  }, []);
+
+  
+
+  // const data = loadorcreateconfig();
+  
   const handleSubmit = (value: string) => {
   const trim = value.trim();
+  const text = trim;
+  
+    if (trim === "/leave") {
+        socketRef.current?.emit("room:leave", (res: any) => {
+            if (res.success) {
+                setMessages(prev => [...prev, "> Left room"]);
+                setinroom(false);
+            }
+        });
+        
+        setInput("");
+        return;
+    }
+
+    if (inroom) {
+        socketRef.current?.emit("message:send", text, (res: any) => {
+            if (res.error) {
+                setMessages(prev => [...prev, `> ${res.error}`]);
+            }
+        });
+
+        setInput("");
+        return;
+    }
+
+  
 
     // if(joinroom){
     //   setInput('joining room');
@@ -47,7 +112,7 @@ function App() {
       const roomcode = trim;
       setMessages((prev)=>[...prev, `> Joining Room: ${roomcode}`])
       // setJoinStep('codename');
-      socket.emit("room:join",{roomcode},(res:any)=>{
+      socketRef.current?.emit("room:join",{roomcode},(res:any)=>{
         if(res.error){
           setMessages(prev => [...prev, `> ${res.error}`]);
           return;
@@ -55,6 +120,7 @@ function App() {
         if(!res.needsCodename){
           setMessages((prev)=>[...prev,`> welcome back in ${roomcode}`]);
           setinroom(true);
+          setJoinStep(null);
           return;
         }
         setPendingRoomCode(roomcode);
@@ -69,13 +135,13 @@ function App() {
       // const data = loadorcreateconfig()
       const codename = trim;
       setMessages((prev) => [...prev, `> Codename: ${codename}`]);
-      socket.emit("room:join-new",{roomcode:pendingRoomCode,codename},
+      socketRef.current?.emit("room:join-new",{roomcode:pendingRoomCode,codename},
         (res:any)=>{
           if(res.error){
             setMessages(prev => [...prev, `> ${res.error}`]);
             return;
           }
-          setMessages(prev=>[...prev,`> Joined room: ${pendingRoomCode} as ${res.codename}`])
+          setMessages(prev=>[...prev,`> Joined room: ${pendingRoomCode} as ${res.codename} run /help to know more commands`])
           setinroom(true);
         }
       )

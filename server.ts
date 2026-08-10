@@ -40,8 +40,8 @@ io.on('connection',(socket)=>{
 
     socket.on('disconnect', () => {
         console.log(`User disconnected: ${socket.data.userId}`);
-        if (socket.data.roomCode) {
-            io.to(socket.data.roomCode).emit("room:presence", {
+        if (socket.data.roomcode) {
+            io.to(socket.data.roomcode).emit("room:presence", {
             codename: socket.data.codename,
             event: "left",
             });
@@ -55,7 +55,7 @@ io.on('connection',(socket)=>{
                 data:{userId:socket.data.userId, roomId:room.id, codename}
             });
             socket.join(room.code);
-            socket.data.roomCode = room.code;
+            socket.data.roomcode = room.code;
             socket.data.codename = codename;
             io.to(room.code).emit("room:presence", { codename: membership.codename, event: "joined" });
             callback({ success: true, codename: membership.codename });
@@ -75,7 +75,7 @@ io.on('connection',(socket)=>{
             data: { userId: socket.data.userId, roomId: room.id, codename },
             });
             socket.join(room.code);
-            socket.data.roomCode = room.code;
+            socket.data.roomcode = room.code;
             socket.data.codename = codename;
             io.to(room.code).emit("room:presence", { codename, event: "joined" });
             callback({ success: true, codename });
@@ -109,17 +109,17 @@ io.on('connection',(socket)=>{
 
 
     socket.on("room:leave", (callback) => {
-        const roomCode = socket.data.roomCode;
+        const roomcode = socket.data.roomcode;
         const codename = socket.data.codename;
 
-        if (!roomCode) {
+        if (!roomcode) {
             return callback?.({ error: "not in a room" });
         }
 
-        socket.leave(roomCode);
-        io.to(roomCode).emit("room:presence", { codename, event: "left" });
+        socket.leave(roomcode);
+        io.to(roomcode).emit("room:presence", { codename, event: "left" });
 
-        socket.data.roomCode = null;
+        socket.data.roomcode = null;
         socket.data.codename = null;
 
         callback?.({ success: true });
@@ -127,14 +127,14 @@ io.on('connection',(socket)=>{
 
 
     socket.on("message:send",(text,callback)=>{
-        const roomCode = socket.data.roomCode;
+        const roomcode = socket.data.roomcode;
         const codename = socket.data.codename;
+        if(!roomcode){
+            return callback?.({error:'not in room'});
 
-        if(!roomCode){
-            return callback?.({error:'not in a room'});
         }
 
-        io.to(roomCode).emit("message:new", {
+        io.to(roomcode).emit("message:new", {
             codename,
             text,
             sentAt: new Date().toISOString(),
@@ -145,10 +145,10 @@ io.on('connection',(socket)=>{
 
 
     socket.on("file:send",(file,callback)=>{
-        const roomCode = socket.data.roomCode;
+        const roomcode = socket.data.roomCode;
         const codename = socket.data.codename;
 
-        if(!roomCode){
+        if(!roomcode){
             return callback?.({error:'not in a room'});
         }
 
@@ -158,7 +158,7 @@ io.on('connection',(socket)=>{
             return callback?.({ error: "file too large" });
         }
 
-        io.to(roomCode).emit("file:new",{
+        io.to(roomcode).emit("file:new",{
             codename,
             name,
             mimeType,
