@@ -80,8 +80,9 @@ async function main(){
       const choice = await select({
       message: '\n'+'What would you like to do?'+'\n',
       choices: [
-        {name: 'Join a room', value: 'join' },
-        {name: 'Create a room', value: 'create' },
+        {name:'Join a room', value: 'join' },
+        {name:'Create a room', value: 'create' },
+        {name:'all rooms', value: 'rooms'},
         {name:'delete account', value:'logout'},
         {name:'chat with me', value:'assistant'},
         {name:'build something', value:'builder'},
@@ -109,9 +110,11 @@ async function main(){
         console.log(chalk.dim('Logging out...'));
         await logout();
         break;
+
+
       case 'create':
         spinner.start('Creating room...');
-        await new Promise((r) => setTimeout(r, 2000));
+        await new Promise((r) => setTimeout(r, 1000));
         spinner.succeed('Room creation process started.');
         // const roomcode2 = await ask("Enter a room code to create: ");
         // const codename2 = await ask("Enter your codename: ");
@@ -131,10 +134,22 @@ async function main(){
             console.log(chalk.dim(`Failed to create room choose a diff code: ${res.error}`));
           }
         }
-        console.log(chalk.dim('to join run /join'));
-        // socket2.on("connect",()=>{
-        //   console.log(chalk.dim(`Connected to server with id: ${socket2.id}`));
-        // });
+        
+        // console.log(chalk.dim('to join run /join'));
+        if(created){
+          socket2.emit("room:join",{roomcode:code2,codename:codename2},(res:any)=>{
+            console.log(boxen(`  You have successfully joined ${code2}! as ${codename2}`, { padding: 0.3, borderColor: 'red',  width: width - 2, title: `welcome to ${code2}`, titleAlignment: 'center'}));
+          });
+        }
+
+        
+        break;
+      case 'rooms':
+        spinner.start('Fetching rooms...');
+        await new Promise((r) => setTimeout(r, 1000));
+        spinner.succeed('Room list fetched.');
+        console.log(chalk.dim('Available rooms:'));
+        // Here you would fetch and display the list of rooms from the server
         break;
 
       case 'assistant':

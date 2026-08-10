@@ -9,7 +9,7 @@
     "start": "node index.ts",
     "register": "tsx src/cli/register.ts",
     "logout": "tsx src/cli/logout.ts",
-    "kairos": "tsx src/cli/kairos.ts"
+    "kairos": "tsx src/cli/kairos.tsx"
   },
   "keywords": [],
   "author": "",
@@ -25,11 +25,14 @@
     "figlet": "^1.11.3",
     "gradient-string": "^3.0.0",
     "http": "^0.0.1-security",
+    "ink": "^7.1.1",
+    "ink-text-input": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.5.0",
     "nodemon": "^3.1.14",
     "ora": "^9.4.1",
     "prisma": "6.19",
+    "react": "^19.2.8",
     "socket.io": "^4.8.3",
     "socket.io-client": "^4.8.3"
   },
@@ -40,6 +43,7 @@
     "@types/figlet": "^1.7.0",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.1.1",
+    "@types/react": "^19.2.18",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.1",
     "typescript": "^5.6.3"

@@ -64,28 +64,47 @@ io.on('connection',(socket)=>{
         }
     })
 
+    socket.on("room:join-new",async ({roomcode,codename},callback)=>{
+        const room = await prisma.room.findUnique({where:{code:roomcode}});
+        if(!room){
+            return callback({error:'Room not exists'})
+        }
+
+        try {
+            const membership = await prisma.membership.create({
+            data: { userId: socket.data.userId, roomId: room.id, codename },
+            });
+            socket.join(room.code);
+            socket.data.roomCode = room.code;
+            socket.data.codename = codename;
+            io.to(room.code).emit("room:presence", { codename, event: "joined" });
+            callback({ success: true, codename });
+        } catch (err) {
+            callback({ error: "codename taken" });
+        }
+    });
+
     
-    socket.on("room:join",async ({roomcode, codename},callback) => {
+    socket.on("room:join",async ({roomcode},callback) => {
+        // console.log(data);
         const room = await prisma.room.findUnique({where:{code:roomcode}});
 
         if(!room){
             return callback({error:'Room not found'});
         }
+        
+        const alrmem = await prisma.membership.findUnique({
+        where: { userId_roomId: { userId: socket.data.userId, roomId: room.id } }
+        });
 
-        try{
-            const membership = await prisma.membership.upsert({
-                where:{userId_roomId:{userId:socket.data.userId, roomId:room.id}},
-                update:{},
-                create:{userId:socket.data.userId, roomId:room.id, codename}
-            });
-            socket.join(roomcode);
-            socket.data.roomCode = room.code;
-            socket.data.codename = codename;
-            io.to(room.code).emit("room:presence", { codename: membership.codename, event: "joined" });
-            callback({ success: true, codename: membership.codename });
-        }catch(err){
-            callback({error:'Failed to join room, codename taken'});
+        if(alrmem){
+            socket.join(room.code);
+            socket.data.roomcode = room.code;
+            socket.data.codename = alrmem.codename
+            return callback ({ success: true, codename: alrmem.codename, needsCodename: false });
         }
+
+        return callback({ success: false, needsCodename: true });
     });
 
 
