@@ -57,7 +57,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               return (
                 <a
                   key={link.id}
-                  href={link.href}
+                  href={link.id === 'docs' ? '/docs' : link.href}
+                  onClick={(e) => {
+                    if (link.id === 'docs') {
+                      e.preventDefault();
+                      window.history.pushState({}, '', '/docs');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                    }
+                  }}
                   className={`font-label-caps text-label-caps transition-colors px-2 py-1 rounded ${
                     isActive
                       ? 'text-primary border-b-2 border-primary pb-1'
@@ -105,8 +112,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           {navLinks.map((link) => (
             <a
               key={link.id}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
+              href={link.id === 'docs' ? '/docs' : link.href}
+              onClick={(e) => {
+                setMobileMenuOpen(false);
+                if (link.id === 'docs') {
+                  e.preventDefault();
+                  window.history.pushState({}, '', '/docs');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }
+              }}
               className="block font-label-caps text-label-caps py-2 text-on-surface-variant hover:text-primary transition-colors"
             >
               {link.name}

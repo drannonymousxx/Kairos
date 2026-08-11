@@ -14,10 +14,40 @@ export const Footer: React.FC = () => {
         </div>
         <div className="flex flex-col gap-4">
           <h4 className="font-label-caps text-label-caps tracking-widest text-primary mb-2">Resources</h4>
-          <a className="text-on-surface-variant hover:text-primary transition-colors" href="#docs">Documentation</a>
-          <a className="text-on-surface-variant hover:text-primary transition-colors" href="#docs">CLI Reference</a>
-          <a className="text-on-surface-variant hover:text-primary transition-colors" href="#features">Architecture</a>
-          <a className="text-on-surface-variant hover:text-primary transition-colors" href="#">Blog</a>
+          <a
+            className="text-on-surface-variant hover:text-primary transition-colors"
+            href="/docs"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState({}, '', '/docs');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }}
+          >
+            Documentation
+          </a>
+          <a
+            className="text-on-surface-variant hover:text-primary transition-colors"
+            href="/docs/cli"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState({}, '', '/docs/cli');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }}
+          >
+            CLI Reference
+          </a>
+          <a
+            className="text-on-surface-variant hover:text-primary transition-colors"
+            href="/docs/architecture"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState({}, '', '/docs/architecture');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }}
+          >
+            Architecture
+          </a>
+          <a className="text-on-surface-variant hover:text-primary transition-colors" href="#" onClick={(e) => e.preventDefault()}>Blog</a>
         </div>
         <div className="flex flex-col gap-4">
           <h4 className="font-label-caps text-label-caps tracking-widest text-primary mb-2">Community</h4>
